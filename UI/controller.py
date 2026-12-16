@@ -2,7 +2,6 @@ import flet as ft
 from UI.view import View
 from model.model import Model
 
-
 class Controller:
     def __init__(self, view: View, model: Model):
         self._view = view
@@ -59,5 +58,36 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_cammino(self, e):
+        # 1. Il grafo deve esistere.
+        if self._model.G.number_of_edges() == 0:
+            self._view.show_alert(f"Crea prima il grafo.")
+            return
 
+        # 2. La soglia deve essere un numero.
+        try:
+            soglia = float(self._view.txt_soglia.value)
+        except ValueError:
+            self._view.show_alert(f"Inserisci un numero valido per la soglia.")
+            return
+
+        # 3. Pulisco i dati precedenti.
+        self._view.lista_visualizzazione_3.controls.clear()
+
+        # 4. Provo sia le tecnica con Networkx, sia la tecnica ricorsiva.
+        cammino_nx = self._model.cammino_minimo_nx(soglia)
+        self.stampa_cammino("1. NetworkX:", cammino_nx)
+
+        cammino_ric = self._model.cammino_minimo_ricorsivo(soglia)
+        self.stampa_cammino("2. Ricorsione:", cammino_ric)
+
+        # 5. Aggiorno la pagina.
+        self._view.update()
+
+    def stampa_cammino(self, titolo, percorso):
+        lista = (self._view.lista_visualizzazione_3.controls)
+        lista.append(ft.Text(titolo))
+        if len(percorso) == 0:
+            lista.append(ft.Text(f"Nessun cammino trovato."))
+        for u, v, peso in percorso:
+            lista.append(ft.Text(f"{u} --> {v} [peso: {peso:.2f}]"))

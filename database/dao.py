@@ -7,23 +7,18 @@ class DAO:
     """
     Implementare tutte le funzioni necessarie a interrogare il database.
     """
-    # TODO
     @staticmethod
-    def get_all_nodi(anno):
+    def get_all_magazzini():
         conn = DBConnect.get_connection()
         result = []
         cursor = conn.cursor(dictionary=True)
-        query = """ select id_magazzino1 as id_magazzino
-                    from rotta 
-                    where anno <= %s
-                    union 
-                    select id_magazzino2 as id_magazzino
-                    from rotta 
-                    where anno <= %s
+        query = """ select *
+                    from magazzino
                     """
-        cursor.execute(query, (anno, anno))
+        cursor.execute(query)
         for row in cursor:
-            result.append(row['id_magazzino'])
+            magazzino = Magazzino(**row)
+            result.append(magazzino)
         cursor.close()
         conn.close()
         return result

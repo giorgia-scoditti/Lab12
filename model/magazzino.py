@@ -10,4 +10,10 @@ class Magazzino():
     attivo : bool
 
     def __str__(self):
-        return f"{self.nome} ({self.id})"
+        return f"{self.nome} ({self.citta})"
+
+    def __hash__(self):
+        return hash(self.id)
+
+    def __eq__(self, other):
+        return self.id == other.id

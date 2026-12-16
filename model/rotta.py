@@ -5,7 +5,7 @@ from datetime import timedelta
 class Rotta():
     id : int
     id_magazzino1 : int
-    id_magazzino2 : str
+    id_magazzino2 : int
     distanza : float
     tipo_strada : str
     durata : timedelta
@@ -13,3 +13,6 @@ class Rotta():
 
     def __str__(self):
         return f"{self.id_magazzino1} - {self.id_magazzino2}: {self.distanza} km di distanza"
+
+    def __hash__(self):
+        return hash(self.id)
